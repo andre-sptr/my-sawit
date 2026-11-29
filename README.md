@@ -58,9 +58,11 @@ npm run build
 npm start
 ```
 
-Untuk pengujian unit:
+Untuk lint, pengecekan tipe, dan pengujian unit:
 
 ```bash
+npm run lint
+npx tsc --noEmit
 npm test
 ```
 
@@ -96,18 +98,18 @@ npm test
 
 ### Update Aplikasi di VPS
 
+> Catatan kepemilikan file: pada container 1Panel `rekapal`, direktori `node_modules/`, `.next/`, dan `next-env.d.ts` dibuat oleh `root:root`. Menjalankan `npm ci` atau `npm run build` langsung di host sebagai user `ubuntu` akan terkena `EACCES`; jalankan update dependensi/build di dalam container `rekapal` (atau lewat Startup Command 1Panel) lalu restart container:
+
 ```bash
 cd /opt/apps/rekapal
 git pull
-npm ci
-npx prisma migrate deploy
-npm run build
+docker exec -w /app rekapal sh -c "npm ci && npx prisma migrate deploy && npm run build"
 docker restart rekapal
 ```
 
 ## Telegram Bot & Cron Harian
 
-Bot mengirim notifikasi otomatis (panen, penjualan + invoice PDF, pengeluaran, perawatan) ke grup Telegram dan menerima command dari user.
+Bot mengirim notifikasi otomatis (panen, penjualan + invoice PDF, pengeluaran, perawatan) ke grup Telegram dan menerima command dari user. Opsional: isi `TELEGRAM_ALLOWED_CHAT_IDS` di `.env` (daftar ID chat dipisahkan koma) untuk membatasi akses command bot.
 
 ### Command yang didukung
 
