@@ -26,6 +26,8 @@ Aplikasi web Next.js untuk manajemen operasional kebun kelapa sawit pribadi: pen
 
 ## Setup Lokal
 
+Gunakan Node.js 26 seperti pada runtime 1Panel. Jika memakai Node.js 22, gunakan minimal 22.12 sesuai versi Prisma dan Vite di `package-lock.json`. Jalankan langkah ini di salinan pengembangan dengan database uji.
+
 1. Install dependensi (menjalankan `prisma generate` otomatis lewat `postinstall`):
 
 ```bash
@@ -35,7 +37,7 @@ npm install
 2. Salin `.env.example` menjadi `.env` dan isi nilai konfigurasi:
 
 ```bash
-cp .env.example .env
+cp -n .env.example .env
 ```
 
 3. Terapkan migrasi database SQLite:
@@ -98,7 +100,7 @@ npm test
 
 ### Update Aplikasi di VPS
 
-> Catatan kepemilikan file: pada container 1Panel `rekapal`, direktori `node_modules/`, `.next/`, dan `next-env.d.ts` dibuat oleh `root:root`. Menjalankan `npm ci` atau `npm run build` langsung di host sebagai user `ubuntu` akan terkena `EACCES`; jalankan update dependensi/build di dalam container `rekapal` (atau lewat Startup Command 1Panel) lalu restart container:
+> Catatan kepemilikan file: pada container 1Panel `rekapal`, direktori `node_modules/`, `.next/`, dan `next-env.d.ts` dibuat di dalam container. Pemetaan UID dapat berbeda antara host dan sandbox. Untuk menghindari `EACCES`, jalankan pembaruan dependensi dan build di dalam container `rekapal` (atau lewat Startup Command 1Panel) dan minta konfirmasi sebelum restart produksi.
 
 ```bash
 cd /opt/apps/rekapal
